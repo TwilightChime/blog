@@ -1,6 +1,5 @@
 package com.twilightchime.blog.controller.admin;
 
-import com.twilightchime.blog.model.common.PageRequest;
 import com.twilightchime.blog.model.common.PageResult;
 import com.twilightchime.blog.model.common.Result;
 import com.twilightchime.blog.exception.BusinessException;
@@ -55,7 +54,7 @@ public class UserAdminController {
         return Result.ok("获取用户分页信息", result);
     }
 
-    @GetMapping("/userList")
+    @GetMapping("/user/list")
     public Result<List<UserDetailVO>> getAllUser() {
         return Result.ok("blogList", userService.getAllUser());
     }

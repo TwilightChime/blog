@@ -48,10 +48,10 @@ public class BlogAdminController {
     @PostMapping("/blog/create")
     public Result<BlogDetailVO> createBlog(@Valid @RequestBody BlogCreateRequest blog,
                                            @RequestParam(required = false) @Min(1) Long typeId,
-                                           @RequestParam(required = false) Set<String> tagNameList,
+                                           @RequestParam(required = false) Set<String> tagNames,
                                            @RequestParam @Min(1) @NotNull(message = "用户id不能为空") Long userId) {
         log.info("创建博客请求: title={}, flag={}", blog.getTitle(), blog.getFlag());
-        BlogDetailVO blogDetailVO = blogService.createBlog(blog, typeId, tagNameList, userId);
+        BlogDetailVO blogDetailVO = blogService.createBlog(blog, typeId, tagNames, userId);
         log.info("创建博客成功: blogId={}, title={}", blogDetailVO.getId(), blog.getTitle());
         return Result.ok("新建博客成功");
     }
@@ -59,9 +59,9 @@ public class BlogAdminController {
     @PostMapping("/blog/update")
     public Result<BlogDetailVO> updateBlog(@Valid @RequestBody BlogUpdateRequest blogUpdateRequest,
                                            @RequestParam(required = false) @Min(1) Long typeId,
-                                           @RequestParam(required = false) Set<String> tagNameList) {
+                                           @RequestParam(required = false) Set<String> tagNames) {
         log.info("修改博客请求: blogId={}, title={}", blogUpdateRequest.getId(), blogUpdateRequest.getTitle());
-        BlogDetailVO blogDetailVO = blogService.updateBlog(blogUpdateRequest, typeId, tagNameList);
+        BlogDetailVO blogDetailVO = blogService.updateBlog(blogUpdateRequest, typeId, tagNames);
         log.info("修改博客成功: blogId={}, title={}", blogDetailVO.getId(), blogUpdateRequest.getTitle());
         return Result.ok("修改博客成功");
     }

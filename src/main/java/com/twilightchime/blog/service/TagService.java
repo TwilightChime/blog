@@ -6,6 +6,7 @@ import com.twilightchime.blog.model.dto.tag.request.TagCreateRequest;
 import com.twilightchime.blog.model.dto.tag.request.TagPageRequest;
 import com.twilightchime.blog.model.dto.tag.request.TagUpdateRequest;
 import com.twilightchime.blog.model.vo.TagVO;
+import com.twilightchime.blog.model.vo.dashboard.TagDashboardVO;
 
 import java.util.List;
 import java.util.Set;
@@ -29,6 +30,8 @@ public interface TagService {
     Set<Tag> findOrCreateByNames(Set<String> nameList);
 
     boolean existsByName(String name);
+
+    List<TagDashboardVO> findHotTags(int limit);
 
     long countByName(String name);
 

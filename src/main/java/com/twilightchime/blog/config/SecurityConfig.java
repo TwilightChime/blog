@@ -41,7 +41,7 @@ public class SecurityConfig {
                 // 4. 配置路径权限
                 .authorizeHttpRequests(auth -> auth
                         // 放行认证接口
-                        .requestMatchers("/api/**", "api/login", "api/register").permitAll()
+                        .requestMatchers("/api/home/**").permitAll()
                         // 放行 Swagger / Knife4j 相关资源
                         .requestMatchers(
                                 "/doc.html",
@@ -54,7 +54,7 @@ public class SecurityConfig {
                         ).permitAll()
                         // 放行静态资源
                         .requestMatchers("/static/**", "/assets/**", "/uploads/**").permitAll()
-                        .requestMatchers("/admin/**").hasRole("1")
+                        .requestMatchers("/api/admin/**").hasRole("1")
                         // 其他请求需要登录
                         .anyRequest().authenticated()
                 )

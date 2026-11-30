@@ -1,7 +1,9 @@
 package com.twilightchime.blog.controller.admin;
 
 import com.twilightchime.blog.model.common.Result;
+import com.twilightchime.blog.model.vo.DashboardVO;
 import com.twilightchime.blog.service.BlogService;
+import com.twilightchime.blog.service.DashboardService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,6 +16,12 @@ import java.util.List;
 @RequestMapping("/api/admin")
 public class IndexAdminController {
     private final BlogService blogService;
+    private final DashboardService dashboardService;
+
+    @GetMapping("/dashboard")
+    public Result<DashboardVO> getDashboard() {
+        return Result.ok("ok", dashboardService.findDashboard(7L));
+    }
 
     @GetMapping("/getBlogCount")
     public Result<Long> getBlogList() {

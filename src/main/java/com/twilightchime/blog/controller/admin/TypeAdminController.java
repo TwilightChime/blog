@@ -21,7 +21,7 @@ import java.util.List;
 public class TypeAdminController {
     private final TypeService typeService;
 
-    @GetMapping("/Types")
+    @GetMapping("/types")
     public Result<PageResult<TypeVO>> getTypePage(@Valid TypePageRequest typePageRequest) {
         log.info("获取分类分页列表请求: num={}, size={}", typePageRequest.getPageNumber(), typePageRequest.getPageSize());
         PageResult<TypeVO> pageResult = typeService.getTypeByPage(typePageRequest);

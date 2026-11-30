@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.twilightchime.blog.convert.request.BlogCreateConvert;
 import com.twilightchime.blog.convert.request.BlogUpdateConvert;
 import com.twilightchime.blog.convert.vo.BlogDetailConvert;
+import com.twilightchime.blog.convert.vo.BlogVoConvert;
 import com.twilightchime.blog.entity.Tag;
 import com.twilightchime.blog.entity.Type;
 import com.twilightchime.blog.mapper.BlogQueryMapper;
@@ -26,6 +27,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -45,6 +47,7 @@ public class BlogServiceImpl implements BlogService {
     private final UserService userService;
     private final BlogCreateConvert blogCreateConvert;
     private final BlogUpdateConvert blogUpdateConvert;
+    private final BlogVoConvert blogVoConvert;
 
 //    @Transactional(readOnly = true)
 //    @Override
@@ -114,7 +117,7 @@ public class BlogServiceImpl implements BlogService {
 
     @Override
     @CacheEvict(value = "blog:list", allEntries = true)
-    public BlogDetailVO createBlog(BlogCreateRequest blogCreateRequest, Long typeId, Set<String> tagNameList, Long userId) {
+    public BlogDetailVO createBlog(BlogCreateRequest blogCreateRequest, Long typeId, Set<String> tagNames, Long userId) {
         log.info("创建博客: title={}, flag={}", blogCreateRequest.getTitle(), blogCreateRequest.getFlag());
 
         Blog blog = blogCreateConvert.toEntity(blogCreateRequest);
@@ -122,8 +125,8 @@ public class BlogServiceImpl implements BlogService {
             Type type = typeService.findOrThrowById(typeId);
             blog.setType(type);
         }
-        if (tagNameList != null && !tagNameList.isEmpty()) {
-            Set<Tag> tags = tagService.findOrCreateByNames(tagNameList);
+        if (tagNames != null && !tagNames.isEmpty()) {
+            Set<Tag> tags = tagService.findOrCreateByNames(tagNames);
             blog.setTags(tags);
         }
         blog.setUser(userService.findOrThrowById(userId));
@@ -133,7 +136,7 @@ public class BlogServiceImpl implements BlogService {
 
     @Override
     @CacheEvict(value = "blog:detail", key = "#blogUpdateRequest.id")
-    public BlogDetailVO updateBlog(BlogUpdateRequest blogUpdateRequest, Long typeId, Set<String> tagNameList) {
+    public BlogDetailVO updateBlog(BlogUpdateRequest blogUpdateRequest, Long typeId, Set<String> tagNames) {
         log.info("更新博客: blogId={}, title={}", blogUpdateRequest.getId(), blogUpdateRequest.getTitle());
 
         Blog blog = blogRepository.findById(blogUpdateRequest.getId()).orElseThrow(() -> {
@@ -146,8 +149,8 @@ public class BlogServiceImpl implements BlogService {
             blog.setType(typeService.findOrThrowById(typeId));
         }
 
-        if (tagNameList != null && !tagNameList.isEmpty()) {
-            blog.setTags(tagService.findOrCreateByNames(tagNameList));
+        if (tagNames != null && !tagNames.isEmpty()) {
+            blog.setTags(tagService.findOrCreateByNames(tagNames));
         }
 
         return blogDetailConvert.toDetailVO(blogRepository.save(blog));
@@ -162,6 +165,37 @@ public class BlogServiceImpl implements BlogService {
     @CacheEvict(value = "blog:detail", allEntries = true)
     public void clearCache() {}
 
+//===================================================================================
+    @Transactional(readOnly = true)
+    @Override
+    public List<BlogVO> findRecentBlogs(Long range) {
+//        List<Blog> blogs = blogRepository.findRecentBlogs(LocalDateTime.now().minusDays(range), LocalDateTime.now(), 10);
+        List<Blog> blogs = blogRepository.findRecentBlogs(LocalDateTime.now().minusYears(range), LocalDateTime.now(), 10);
+        return blogs.stream().map(blogVoConvert::toVo).collect(Collectors.toList());
+    }
+
+//====================== 统计blog的文章数 阅览量 点赞数 ========================
+    @Transactional(readOnly = true)
+    @Override
+    public Long countByCreateTime(LocalDateTime start, LocalDateTime end) {
+        return blogRepository.countByCreateTime(start, end);
+    }
+
+    @Transactional(readOnly = true)
+    @Override
+    public Long countViewsByUpdateTime(LocalDateTime start, LocalDateTime end) {
+        return blogRepository.countViewsByCreateTime(start, end);
+    }
+
+    @Transactional(readOnly = true)
+    @Override
+    public Long countAppreciationsByUpdateTime(LocalDateTime start, LocalDateTime end) {
+        return blogRepository.countAppreciationByCreateTime(start, end);
+    }
+
+
+
+//=====================弃用=========================
     @Transactional(readOnly = true)
     @Override
     public Long countBlog() {

@@ -11,6 +11,7 @@ import com.twilightchime.blog.entity.Type;
 import com.twilightchime.blog.exception.BusinessException;
 import com.twilightchime.blog.model.dto.type.request.TypeUpdateRequest;
 import com.twilightchime.blog.model.vo.TypeVO;
+import com.twilightchime.blog.model.vo.dashboard.TypeDashboardVO;
 import com.twilightchime.blog.utils.PageAdapter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -79,6 +80,12 @@ public class TypeServiceImpl implements TypeService {
     @Transactional(readOnly = true)
     public boolean existsByName(String name) {
         return typeRepository.existsByName(name);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TypeDashboardVO> findHotType(int limit) {
+        return typeRepository.findHotTypes(limit);
     }
 
     //    @Override

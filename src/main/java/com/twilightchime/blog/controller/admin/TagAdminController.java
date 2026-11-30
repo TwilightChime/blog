@@ -31,7 +31,7 @@ public class TagAdminController {
         return Result.ok("tag", pageResult);
     }
 
-    @GetMapping("/TagList")
+    @GetMapping("/Tag/list")
     public Result<List<TagVO>> getTagList(@RequestParam @NotBlank String tagName, @RequestParam(defaultValue = "5") @Min(1) int limit) {
         return Result.ok("获取标签列表", tagService.getTagList(tagName, limit));
     }

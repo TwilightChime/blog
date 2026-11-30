@@ -9,6 +9,7 @@ import com.twilightchime.blog.entity.Tag;
 import com.twilightchime.blog.exception.BusinessException;
 import com.twilightchime.blog.model.dto.tag.request.TagUpdateRequest;
 import com.twilightchime.blog.model.vo.TagVO;
+import com.twilightchime.blog.model.vo.dashboard.TagDashboardVO;
 import com.twilightchime.blog.utils.PageAdapter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,7 +36,7 @@ public class TagServiceImpl implements TagService {
     @Transactional(readOnly = true)
     public PageResult<TagVO> getTagByPage(TagPageRequest tagPageRequest) {
         Pageable pageable = tagPageRequest.getPageable();
-        Page<Tag> tagPage = tagRepository.findPageByNameLike(tagPageRequest.getTagName(), pageable);
+        Page<Tag> tagPage = tagRepository.findPageByNameLike(tagPageRequest.getName(), pageable);
         return PageAdapter.from(tagPage.map(tagVoConvert::toVo));
     }
 
@@ -86,6 +87,12 @@ public class TagServiceImpl implements TagService {
         return tagRepository.existsByName(name);
     }
 
+    @Override
+    public List<TagDashboardVO> findHotTags(int limit) {
+        return tagRepository.findHotTags(limit);
+    }
+
+    //========================================
     @Override
     public long countByName(String name) {
         return tagRepository.countByName(name);

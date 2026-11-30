@@ -15,12 +15,12 @@ import java.util.List;
 @Slf4j
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api")
+@RequestMapping("/api/home")
 public class TypeController {
 
     private final TypeService typeService;
 
-    @GetMapping("/Types")
+    @GetMapping("/types")
     public Result<PageResult<TypeVO>> getTypePage(@Valid TypePageRequest typePageRequest) {
         log.info("获取分类分页列表请求: num={}, size={}", typePageRequest.getPageNumber(), typePageRequest.getPageSize());
         PageResult<TypeVO> pageResult = typeService.getTypeByPage(typePageRequest);
@@ -28,7 +28,7 @@ public class TypeController {
         return Result.ok("type", pageResult);
     }
 
-    @GetMapping("/fullTypeList")
+    @GetMapping("/type/list")
     public Result<List<TypeVO>> getFullTypeList() {
         log.info("获取所有分类列表请求");
         List<TypeVO> typeList = typeService.getFullTypeList();

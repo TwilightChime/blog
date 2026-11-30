@@ -6,6 +6,7 @@ import com.twilightchime.blog.model.dto.type.request.TypeCreateRequest;
 import com.twilightchime.blog.model.dto.type.request.TypePageRequest;
 import com.twilightchime.blog.model.dto.type.request.TypeUpdateRequest;
 import com.twilightchime.blog.model.vo.TypeVO;
+import com.twilightchime.blog.model.vo.dashboard.TypeDashboardVO;
 
 import java.util.List;
 
@@ -24,6 +25,8 @@ public interface TypeService {
     Type findOrThrowById(Long id);
 
     boolean existsByName(String name);
+
+    List<TypeDashboardVO> findHotType(int limit);
 
 //    TypeDetailVO postType(TypeRequestDTO typeRequestDTO);
 }

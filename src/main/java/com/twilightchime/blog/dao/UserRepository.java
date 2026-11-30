@@ -13,8 +13,8 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByUsername(String username);
 
-    boolean existsByUsername(String username);
-
     @Query("select u from User u where (:username is null or :username = '' or u.username like %:username%)")
     Page<User> findPageByNameLike(String username, Pageable pageable);
+
+    boolean existsByUsername(String username);
 }

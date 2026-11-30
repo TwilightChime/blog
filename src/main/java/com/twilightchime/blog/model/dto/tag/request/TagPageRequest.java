@@ -5,5 +5,5 @@ import lombok.Data;
 
 @Data
 public class TagPageRequest extends PageRequest {
-    private String tagName;
+    private String name;
 }

@@ -5,9 +5,8 @@ import com.twilightchime.blog.convert.request.UserRegisterConvert;
 import com.twilightchime.blog.convert.request.UserUpdateConvert;
 import com.twilightchime.blog.convert.vo.UserDetailConvert;
 import com.twilightchime.blog.convert.vo.UserVoConvert;
-import com.twilightchime.blog.model.common.PageRequest;
+import com.twilightchime.blog.dao.*;
 import com.twilightchime.blog.model.common.PageResult;
-import com.twilightchime.blog.dao.UserRepository;
 import com.twilightchime.blog.model.dto.user.request.UserLoginRequest;
 import com.twilightchime.blog.model.dto.user.request.UserPageRequest;
 import com.twilightchime.blog.model.dto.user.request.UserRegisterRequest;
@@ -18,7 +17,6 @@ import com.twilightchime.blog.model.vo.UserTokenVO;
 import com.twilightchime.blog.model.vo.UserVO;
 import com.twilightchime.blog.utils.JwtUtils;
 import com.twilightchime.blog.model.vo.UserDetailVO;
-import jakarta.annotation.Nonnull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -52,6 +50,7 @@ public class UserServiceImpl implements UserService {
             throw new BusinessException("用户名已存在");
         }
         User user = userRegisterConvert.toEntity(userRegisterRequest);
+        user.setType("0");
         UserVO userVO = userVoConvert.toUserVO(userRepository.save(user));
 
         List<String> roles = Collections.singletonList(userVO.getType());

@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "博客管理", description = "博客增删改查接口")
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api")
+@RequestMapping("/api/home")
 public class BlogController {
 
     private final BlogService blogService;
