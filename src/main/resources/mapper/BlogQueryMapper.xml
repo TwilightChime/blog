@@ -44,15 +44,15 @@
     </resultMap>
 
     <sql id="BlogColumns">
-        b.id            AS blog_id,
-        b.title         AS blog_title,
-        b.description   AS blog_description,
-        b.first_picture AS blog_first_picture,
-        b.flag          AS blog_flag,
-        b.views         AS blog_views,
-        b.appreciation  AS blog_appreciation,
-        b.create_time   AS blog_create_time,
-        b.update_time   AS blog_update_time
+        b.id,
+        b.title,
+        b.description,
+        b.first_picture,
+        b.flag,
+        b.views,
+        b.appreciation,
+        b.create_time,
+        b.update_time
     </sql>
 
     <sql id="TypeColumns">
@@ -80,7 +80,7 @@
 
     <select id="selectBlogListWithFilter" resultMap="BlogQueryMap">
         SELECT
-        b.*,
+        <include refid="BlogColumns"/>,
         <include refid="TypeColumns"/>,
         <include refid="UserColumns"/>
         FROM t_blog b

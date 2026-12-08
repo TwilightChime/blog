@@ -39,9 +39,9 @@ public class DashboardService {
         dashboardVO.setTrend(trend);
         
         List<UserSourceVO> userSources = new ArrayList<>();
-        userSources.add(UserSourceVO.builder().city("beijing").count(4L).latitude(39.9).longitude(116.41).build());
-        userSources.add(UserSourceVO.builder().city("xianghai").count(5L).latitude(31.2).longitude(121.5).build());
-        userSources.add(UserSourceVO.builder().city("shengzhen").count(2L).latitude(22.5).longitude(114).build());
+//        userSources.add(UserSourceVO.builder().city("beijing").count(4L).latitude(39.9).longitude(116.41).build());
+//        userSources.add(UserSourceVO.builder().city("xianghai").count(5L).latitude(31.2).longitude(121.5).build());
+//        userSources.add(UserSourceVO.builder().city("shengzhen").count(2L).latitude(22.5).longitude(114).build());
         dashboardVO.setUserSources(userSources);
 
         return dashboardVO;

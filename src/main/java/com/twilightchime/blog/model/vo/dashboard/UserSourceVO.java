@@ -1,15 +1,17 @@
 package com.twilightchime.blog.model.vo.dashboard;
 
+import com.twilightchime.blog.model.dto.user.UserBaseDTO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+
+import java.util.List;
 
 @Data
 @Builder
 @AllArgsConstructor
 public class UserSourceVO {
-    private String city;
+    private String province;
     private Long count;
-    private double latitude;
-    private double longitude;
+    private List<UserBaseDTO> users;
 }
