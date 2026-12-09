@@ -28,9 +28,17 @@ public class User {
     private String password;
     private String email;
     private String avatar;
+
+    @Column(name = "login_province")
     private String loginProvince;
+
+    @Column(name = "login_city")
     private String loginCity;
+
+    @Column(name = "login_lat")
     private String loginLat;
+
+    @Column(name = "login_lng")
     private String loginLng;
     private String type;
 
